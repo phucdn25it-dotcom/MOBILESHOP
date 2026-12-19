@@ -1,0 +1,119 @@
+[
+  {
+    "sku": "PT-AP-17PM",
+    "name": "iPhone 17 Pro Max",
+    "brand": "Apple",
+    "storage": "256GB",
+    "color": "Titan Tự Nhiên",
+    "colors": [
+      "Titan Tự Nhiên",
+      "Titan Đen",
+      "Titan Bạc"
+    ],
+    "price": 33990000,
+    "stock": 24,
+    "screen": "6.9 inch OLED 120Hz",
+    "cpu": "Apple A19 Pro",
+    "ram": "12GB",
+    "battery": "4850 mAh",
+    "image": "",
+    "description": ""
+  },
+  {
+    "sku": "PT-SS-S26U",
+    "name": "Samsung Galaxy S26 Ultra",
+    "brand": "Samsung",
+    "storage": "256GB",
+    "color": "Xám Titanium",
+    "colors": [
+      "Xám Titanium",
+      "Đen Titanium",
+      "Bạc Ánh Kim"
+    ],
+    "price": 30990000,
+    "stock": 18,
+    "screen": "6.8 inch Dynamic AMOLED",
+    "cpu": "Snapdragon 8 Elite Gen 2",
+    "ram": "12GB",
+    "battery": "5000 mAh",
+    "image": "",
+    "description": ""
+  },
+  {
+    "sku": "PT-XM-15U",
+    "name": "Xiaomi 15 Ultra",
+    "brand": "Xiaomi",
+    "storage": "512GB",
+    "color": "Đen Cổ Điển",
+    "colors": [
+      "Đen Cổ Điển",
+      "Trắng Sứ"
+    ],
+    "price": 25490000,
+    "stock": 4,
+    "screen": "6.73 inch AMOLED 120Hz",
+    "cpu": "Snapdragon 8 Elite",
+    "ram": "16GB",
+    "battery": "5400 mAh",
+    "image": "/images/PT-XM-15U.webp",
+    "description": ""
+  },
+  {
+    "sku": "PT-OP-X8P",
+    "name": "OPPO Find X8 Pro",
+    "brand": "OPPO",
+    "storage": "512GB",
+    "color": "Trắng Ngọc Trai",
+    "colors": [
+      "Trắng Ngọc Trai",
+      "Đen Vũ Trụ"
+    ],
+    "price": 22990000,
+    "stock": 11,
+    "screen": "6.78 inch LTPO OLED",
+    "cpu": "Dimensity 9400",
+    "ram": "16GB",
+    "battery": "5910 mAh",
+    "image": "/images/PT-OP-X8P.webp",
+    "description": ""
+  },
+  {
+    "sku": "PT-VV-X200P",
+    "name": "vivo X200 Pro",
+    "brand": "vivo",
+    "storage": "512GB",
+    "color": "Xanh Titanium",
+    "colors": [
+      "Xanh Titanium",
+      "Xám Bạc"
+    ],
+    "price": 23990000,
+    "stock": 3,
+    "screen": "6.78 inch AMOLED",
+    "cpu": "Dimensity 9400",
+    "ram": "16GB",
+    "battery": "6000 mAh",
+    "image": "/images/PT-VV-X200P.webp",
+    "description": ""
+  },
+  {
+    "sku": "PT-AP-17",
+    "name": "iPhone 17",
+    "brand": "Apple",
+    "storage": "128GB",
+    "color": "Trắng Bạc",
+    "colors": [
+      "Trắng Bạc",
+      "Đen Graphite",
+      "Xanh Dương Nhạt"
+    ],
+    "price": 22490000,
+    "stock": 0,
+    "screen": "6.3 inch OLED 120Hz",
+    "cpu": "Apple A19",
+    "ram": "8GB",
+    "battery": "3800 mAh",
+    "image": "",
+    "description": ""
+  }
+]

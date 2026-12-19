@@ -1,0 +1,14 @@
+[
+  {"code":"IP15-128","name":"iPhone 15","brand":"Apple","color":"Đen","storage":"128 GB","price":14990000,"stock":9},
+  {"code":"IP16-128","name":"iPhone 16","brand":"Apple","color":"Trắng","storage":"128 GB","price":18990000,"stock":8},
+  {"code":"IP16PM-256","name":"iPhone 16 Pro Max","brand":"Apple","color":"Titan tự nhiên","storage":"256 GB","price":27990000,"stock":5},
+  {"code":"SSA56-128","name":"Samsung Galaxy A56 5G","brand":"Samsung","color":"Xám","storage":"128 GB","price":8490000,"stock":12},
+  {"code":"SSS25-256","name":"Samsung Galaxy S25","brand":"Samsung","color":"Xanh navy","storage":"256 GB","price":17990000,"stock":6},
+  {"code":"SSS25U-256","name":"Samsung Galaxy S25 Ultra","brand":"Samsung","color":"Titan đen","storage":"256 GB","price":25990000,"stock":5},
+  {"code":"XMRN14-128","name":"Xiaomi Redmi Note 14","brand":"Xiaomi","color":"Đen","storage":"128 GB","price":4490000,"stock":16},
+  {"code":"XM14T-256","name":"Xiaomi 14T","brand":"Xiaomi","color":"Xám Titan","storage":"256 GB","price":9990000,"stock":8},
+  {"code":"XM15-256","name":"Xiaomi 15","brand":"Xiaomi","color":"Đen","storage":"256 GB","price":17990000,"stock":6},
+  {"code":"OPRA5P-256","name":"OPPO A5 Pro","brand":"OPPO","color":"Nâu","storage":"256 GB","price":5990000,"stock":15},
+  {"code":"OPR13F-256","name":"OPPO Reno13 F 5G","brand":"OPPO","color":"Xanh dương","storage":"256 GB","price":7990000,"stock":9},
+  {"code":"OPR13-256","name":"OPPO Reno13 5G","brand":"OPPO","color":"Trắng","storage":"256 GB","price":11990000,"stock":6}
+]
