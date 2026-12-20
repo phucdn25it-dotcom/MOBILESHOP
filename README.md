@@ -17,15 +17,17 @@ Laravel 12 renders the supplied storefront in Blade. The Laravel web layer keeps
 3. Install Laravel dependencies and create the application key:
 
    ```powershell
+   $env:Path = "C:\php84;$env:Path"
+   php -v
    composer install
-   php artisan key:generate
+   & 'C:\php84\php.exe' artisan key:generate
    ```
 
 4. Copy `rust-backend/.env.example` to `rust-backend/.env`. Set `DATABASE_URL` to the same MySQL database.
 5. Create the schema, six current catalogue products, starter permissions, and the 12 phone records adapted from `PTTKHT-main`:
 
    ```powershell
-   php artisan migrate --seed
+   & 'C:\php84\php.exe' artisan migrate --seed
    ```
 
    The `PTTKHT-main` SQL export is SQLite data. The `PttkhtReferenceSeeder` maps its phone catalogue into this app's MySQL tables (`brands`, `products`, `product_variants`, `inventories`, and `inventory_transactions`) and can be rerun without resetting imported stock. To inspect the database in phpMyAdmin, open `http://localhost/phpmyadmin` and select `mobileshop`.
@@ -37,7 +39,7 @@ Laravel 12 renders the supplied storefront in Blade. The Laravel web layer keeps
 6. Create the first administrator. This command prompts for a password and refuses to run once an administrator exists:
 
    ```powershell
-   php artisan shop:admin:create
+   & 'C:\php84\php.exe' artisan shop:admin:create
    ```
 
 7. Run Rust in one terminal:
@@ -50,7 +52,7 @@ Laravel 12 renders the supplied storefront in Blade. The Laravel web layer keeps
 8. Run Laravel in a second terminal from the project root:
 
    ```powershell
-   php artisan serve --host=127.0.0.1 --port=8000
+   & 'C:\php84\php.exe' artisan serve --host=127.0.0.1 --port=8000
    ```
 
 Open `http://127.0.0.1:8000`. The browser calls Laravel routes; it never receives the Rust bearer token. Laravel applies CSRF protection to web mutations, while Rust checks the token and permissions on every protected API operation.
@@ -60,7 +62,7 @@ Open `http://127.0.0.1:8000`. The browser calls Laravel routes; it never receive
 Order, order-status, payment-expiry, refund, and password-reset messages are written to the MySQL `mail_outbox` in the same transaction as their business changes. Configure `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, and `MAIL_FROM_ADDRESS` in the ignored `.env` file with credentials from your SMTP provider. Then run the scheduler in another terminal:
 
 ```powershell
-php artisan schedule:work
+& 'C:\php84\php.exe' artisan schedule:work
 ```
 
 The scheduled `shop:mail:send-pending` command checks the outbox every second, processes one message per tick, and retries transient failures. Configure a working mail transport before starting the scheduler. Expired online payments are swept by the Rust API every 10 seconds; the API must remain running for automatic cancellation and stock restoration.
@@ -84,8 +86,9 @@ See [docs/PROJECT-STRUCTURE.md](docs/PROJECT-STRUCTURE.md) for the MVC and mail 
 ## Development checks
 
 ```powershell
+$env:Path = "C:\php84;$env:Path"
 composer validate --no-check-publish
-php artisan test
+& 'C:\php84\php.exe' artisan test
 node --check public/assets/shop.js
 node --check public/assets/admin.js
 cd rust-backend

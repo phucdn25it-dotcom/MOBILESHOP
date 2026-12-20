@@ -15,7 +15,7 @@ Tài liệu này hướng dẫn cài mới dự án trong môi trường Windows
 
 1. Cài XAMPP rồi mở **XAMPP Control Panel**.
 2. Bấm **Start** ở MySQL.
-3. Apache chỉ cần chạy nếu muốn mở phpMyAdmin tại `http://localhost/phpmyadmin`. Dự án vẫn chạy bằng `php artisan serve` mà không cần Apache.
+3. Apache chỉ cần chạy nếu muốn mở phpMyAdmin tại `http://localhost/phpmyadmin`. Dự án vẫn chạy bằng `& 'C:\php84\php.exe' artisan serve` mà không cần Apache.
 
 ### 2.2. PHP 8.4.1 trở lên
 
@@ -33,11 +33,10 @@ Nếu đã cài PHP 8.4 riêng tại `C:\php84`, ưu tiên thư mục đó trong
 
 ```powershell
 $env:Path = "C:\php84;$env:Path"
-where.exe php
 php -v
 ```
 
-Kết quả `where.exe php` cần ưu tiên `C:\php84\php.exe`, và `php -v` phải hiện PHP 8.4.1 trở lên. Thiết lập này chỉ áp dụng cho cửa sổ hiện tại; lặp lại trong **mỗi cửa sổ PowerShell mới** trước khi chạy Composer hoặc Artisan. Muốn thiết lập lâu dài, thêm thư mục PHP phù hợp vào **Environment Variables > User Path**, đặt trước `C:\xampp\php`, rồi đóng và mở lại PowerShell.
+`php -v` phải hiện PHP 8.4.1 trở lên. Thiết lập này chỉ áp dụng cho cửa sổ hiện tại; lặp lại trong **mỗi cửa sổ PowerShell mới** trước khi chạy Composer hoặc Artisan. Các lệnh bên dưới dùng trực tiếp `C:\php84\php.exe` khi chạy Artisan để tránh gọi nhầm PHP 8.0 của XAMPP. Muốn thiết lập lâu dài, thêm `C:\php84` vào **Environment Variables > User Path**, đặt trước `C:\xampp\php`, rồi đóng và mở lại PowerShell.
 
 ### 2.3. Composer
 
@@ -135,10 +134,12 @@ Không đưa `.env` lên Git hoặc chia sẻ công khai vì file có thể ch�
 Đảm bảo `.env` hợp lệ trước khi chạy Composer, vì Composer gọi Laravel trong bước hoàn tất cài đặt.
 
 ```powershell
+$env:Path = "C:\php84;$env:Path"
+php -v
 composer install
-php artisan key:generate
-php artisan config:clear
-php artisan migrate --seed
+& 'C:\php84\php.exe' artisan key:generate
+& 'C:\php84\php.exe' artisan config:clear
+& 'C:\php84\php.exe' artisan migrate --seed
 ```
 
 `migrate --seed` tạo các bảng, quyền, vai trò và danh mục sản phẩm cơ sở.
@@ -195,7 +196,7 @@ Nếu MySQL có mật khẩu, sửa phần `root:@` trong `DATABASE_URL`, ví d�
 Sau khi migrate và seed thành công, tạo quản trị viên đầu tiên:
 
 ```powershell
-php artisan shop:admin:create
+& 'C:\php84\php.exe' artisan shop:admin:create
 ```
 
 Nhập tên, email, số điện thoại và mật khẩu theo yêu cầu trên màn hình. Mật khẩu quản trị phải có ít nhất 12 ký tự. Lệnh chỉ tạo quản trị viên đầu tiên; nếu báo đã có administrator, hãy dùng tài khoản có sẵn.
@@ -217,7 +218,7 @@ Lần chạy đầu Cargo tải thư viện và biên dịch nên có thể mấ
 
 ```powershell
 cd C:\xampp\htdocs\ex_starts\MOBILESHOP
-php artisan serve --host=127.0.0.1 --port=8000
+& 'C:\php84\php.exe' artisan serve --host=127.0.0.1 --port=8000
 ```
 
 Mở trình duyệt tại <http://127.0.0.1:8000>. Đăng nhập bằng tài khoản đã tạo ở bước 7.
@@ -228,12 +229,14 @@ Mở trình duyệt tại <http://127.0.0.1:8000>. Đăng nhập bằng tài kho
 
 ```powershell
 cd C:\xampp\htdocs\ex_starts\MOBILESHOP
-php artisan schedule:work
+& 'C:\php84\php.exe' artisan schedule:work
 ```
 
 Scheduler quét hàng đợi mỗi giây, xử lý một thư mỗi nhịp và ưu tiên thư mới nhất. Mặc định ứng dụng hiển thị thời gian theo Việt Nam (`APP_TIMEZONE=Asia/Ho_Chi_Minh`) và đặt múi giờ phiên MySQL là `+07:00` (`DB_TIMEZONE`). `MAIL_TIMEOUT=8` giới hạn thời gian chờ phản hồi SMTP; thời gian nhà cung cấp chuyển thư đến hộp thư vẫn phụ thuộc vào máy chủ mail.
 
-Có thể gửi các thư đang chờ một lần bằng `php artisan shop:mail:send-pending --limit=25`. Nếu chưa cấu hình SMTP, email sẽ không được gửi ra ngoài.
+Chỉ chạy một mail worker. Nếu `schedule:list` hiện `Has Mutex` nhưng thư vẫn `pending` với `attempts=0`, dừng worker cũ bằng `Ctrl+C`, chạy `& 'C:\php84\php.exe' artisan schedule:clear-cache` một lần rồi khởi động lại `schedule:work`. Việc mở khóa cho phép worker xử lý các thư hiện đang chờ.
+
+Có thể gửi các thư đang chờ một lần bằng `& 'C:\php84\php.exe' artisan shop:mail:send-pending --limit=25`. Nếu chưa cấu hình SMTP, email sẽ không được gửi ra ngoài.
 
 Để kiểm tra kết quả, xem bảng `mail_outbox` trong phpMyAdmin: `sent_at` có thời gian nghĩa là Laravel đã giao thư cho SMTP; `attempts` tăng nhưng `sent_at` còn `NULL` nghĩa là lần gửi bị lỗi và sẽ được thử lại. Xem `storage/logs/laravel.log` để tìm lỗi gửi mail.
 
@@ -248,10 +251,10 @@ Với database mới, chỉ nhập `database/phpmyadmin_mobileshop.sql` một l�
 | `cargo` không được nhận dạng | Đóng/mở lại PowerShell; kiểm tra `%USERPROFILE%\.cargo\bin` có trong `PATH`; chạy lại `cargo --version`. |
 | `link.exe` không tìm thấy hoặc báo thiếu linker | Cài Visual Studio Build Tools với workload **Desktop development with C++** và Windows SDK, rồi mở terminal mới. |
 | Composer/Laravel báo `unexpected whitespace at [MB Bank]` | Đặt giá trị có dấu cách trong `.env` giữa dấu nháy kép, ví dụ `SHOP_QR_BANK_NAME="MB Bank"`. |
-| Composer báo PHP thấp hơn yêu cầu | Kiểm tra `where.exe php` và `php -v`; đổi `PATH` để dùng PHP 8.4.1 trở lên trong cửa sổ đang chạy lệnh. |
+| Composer/Artisan báo PHP thấp hơn yêu cầu | Chạy `$env:Path = "C:\php84;$env:Path"`, kiểm tra `php -v`, hoặc gọi trực tiếp `& 'C:\php84\php.exe' artisan ...`. Lặp lại PATH trong từng PowerShell mới. |
 | MySQL báo `Access denied` hoặc `Connection refused` | Kiểm tra MySQL đã **Start** trong XAMPP và thông tin `DB_*`/`DATABASE_URL` giống nhau. |
 | Trang báo `Dịch vụ cửa hàng đang tạm thời không khả dụng` sau đăng nhập | Rust API không chạy, bị tắt hoặc dùng sai cổng. Để cửa sổ `cargo run` mở; so khớp `RUST_API_BIND` với `RUST_API_URL`, mặc định cổng `8080`. |
-| `Invalid default value for last_sent_at` khi migrate | Dùng phiên bản migration hiện tại trong repo, trong đó cột này là `dateTime`; sau đó chạy lại `php artisan migrate --seed`. Nếu migration đã tạo dở bảng, sao lưu và kiểm tra database trước khi xóa bảng thủ công. |
+| `Invalid default value for last_sent_at` khi migrate | Dùng phiên bản migration hiện tại trong repo, trong đó cột này là `dateTime`; sau đó chạy lại `& 'C:\php84\php.exe' artisan migrate --seed`. Nếu migration đã tạo dở bảng, sao lưu và kiểm tra database trước khi xóa bảng thủ công. |
 | `An administrator already exists` | Lệnh tạo tài khoản quản trị chỉ chạy một lần. Dùng tài khoản quản trị đã có hoặc database mới. |
 
 Kiểm tra nhanh hai cổng đang lắng nghe:
